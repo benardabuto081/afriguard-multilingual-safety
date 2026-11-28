@@ -24,7 +24,7 @@ while True:
             api.upload_folder(folder_path=r, path_in_repo=f"ckpt/{os.path.basename(r.rstrip('/'))}", repo_id=a.repo,
                               repo_type="model", ignore_patterns=["**/adapter_epoch*/**", "**/*.lock/**"])
             print(time.strftime("%H:%M"), "uploaded", r, flush=True)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             print(time.strftime("%H:%M"), "upload failed", r, repr(e)[:200], flush=True)
     if a.once:
         break

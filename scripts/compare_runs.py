@@ -40,7 +40,7 @@ def avail(d):
 
 tn = sorted(a.templates or (avail(ra) & avail(rb)))
 print(f"A = {ra}\nB = {rb}\nshared templates: {tn}   diff = A - B   95% paired bootstrap over dev items ({a.boot} draws)")
-Z = {(r, t): np.load(d / f"lp_{t}.npz") for r, d in (("a", ra), ("b", rb)) for t in tn}
+Z = {(r, t): np.load(d / f"lp_{t}.npz", allow_pickle=True) for r, d in (("a", ra), ("b", rb)) for t in tn}
 data = {}
 for task in "AB":
     labs = labels_for(task)
