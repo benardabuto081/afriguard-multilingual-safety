@@ -13,7 +13,7 @@ ap.add_argument("--run", required=True)
 ap.add_argument("--template", required=True)
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
-z = np.load(Path(a.run) / f"lp_{a.template}.npz")
+z = np.load(Path(a.run) / f"lp_{a.template}.npz", allow_pickle=True)
 with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED) as zf:
     for lang in LANGUAGES:
         for task, labs in (("A", TASK_A_LABELS), ("B", TASK_B_LABELS)):

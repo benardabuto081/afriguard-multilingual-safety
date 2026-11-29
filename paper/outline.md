@@ -17,3 +17,4 @@ Claims and their evidence (fill numbers from results/ only; mark anything unveri
 7. Efficiency: QLoRA on one T4, hours per run (results/tables/ft_runs.csv; decision 0009 for the template-length finding).
 Limitations to state: dev set is small (120 per language, about +/-0.04 per-language noise); single seeds except where noted; test conditions inferred, not disclosed; labels in train include disagreement items.
 Open items: backbone choice, v2 bank result, train+dev refit, final release checks.
+8. Backbone choice follows language coverage: AfriqueQwen (continued pretraining incl. Oromo; Wolof/Twi excluded) vs Tiny Aya (Wolof included; Oromo/Twi not). Paired bootstrap CIs, decision 0016; seed noise and bank/upsampling ablations pending (Session A).

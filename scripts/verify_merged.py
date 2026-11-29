@@ -28,7 +28,7 @@ a = ap.parse_args()
 tok = AutoTokenizer.from_pretrained(a.model)
 dt = torch.float32 if a.device == "cpu" else torch.float16
 model = AutoModelForCausalLM.from_pretrained(a.model, dtype=dt, device_map={"": 0} if a.device == "cuda" else None).eval()
-z, tpl = np.load(Path(a.run) / f"lp_{a.template}.npz"), ALL[a.template]
+z, tpl = np.load(Path(a.run) / f"lp_{a.template}.npz", allow_pickle=True), ALL[a.template]
 agree, diffs = [], []
 for lang in a.languages:
     for task in ("A", "B"):

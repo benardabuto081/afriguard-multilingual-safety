@@ -17,7 +17,7 @@ run = Path(sys.argv[1] if len(sys.argv) > 1 else "experiments/multitask/e2p_full
 m = json.loads((run / "metrics.json").read_text())
 rows = []
 for t in m["templates"]:
-    z, tpl = np.load(run / f"lp_{t}.npz"), ALL[t]
+    z, tpl = np.load(run / f"lp_{t}.npz", allow_pickle=True), ALL[t]
     for task in ("A", "B"):
         labs = labels_for(task)
         chars = np.array([len(x) for x in answers(tpl, task)], dtype=float)

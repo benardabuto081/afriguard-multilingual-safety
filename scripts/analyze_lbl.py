@@ -50,7 +50,7 @@ emit("\n== Per-language weighted F1 (mean over held-out templates) vs prompt-onl
 emit(tab.round(3).to_string())
 
 # 2. load log-probs and gold
-arrs = {t: np.load(run / f"lp_{t}.npz") for t in tn}
+arrs = {t: np.load(run / f"lp_{t}.npz", allow_pickle=True) for t in tn}
 data, cat = {"A": {}, "B": {}}, {}
 for lang in LANGUAGES:
     for task in ("A", "B"):
