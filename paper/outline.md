@@ -18,3 +18,6 @@ Claims and their evidence (fill numbers from results/ only; mark anything unveri
 Limitations to state: dev set is small (120 per language, about +/-0.04 per-language noise); single seeds except where noted; test conditions inferred, not disclosed; labels in train include disagreement items.
 Open items: backbone choice, v2 bank result, train+dev refit, final release checks.
 8. Backbone choice follows language coverage: AfriqueQwen (continued pretraining incl. Oromo; Wolof/Twi excluded) vs Tiny Aya (Wolof included; Oromo/Twi not). Paired bootstrap CIs, decision 0016; seed noise and bank/upsampling ablations pending (Session A).
+9. Protocol facts for the setup section (from the AfriGuard paper): lm-eval log-likelihood scoring, chat template with thinking off, five prompt wordings per task; our held-out template families (h1-h4, s4-s6, reconstructed p1-p5) and scenario-disjoint test.
+10. Dev/test shift: nearest-neighbour similarity analysis (scripts/split_leakage_check.py), decision 0017.
+11. Weight-space averaging of two fine-tuning seeds (pending), format-brittleness finding (letter options collapse after long class-name-only training).
