@@ -1,0 +1,7 @@
+# 0019 - Paper-prompt collapse, bank v3 effect, bank v3.1/v4.1, session plan
+
+- Date: 2026-12-01. Pilot: AfriqueQwen3.5-4B-50Langs-Instruct-v1, 150 per language, 1 epoch, v2 vs v3 bank (seed 42), t1/h2/h4 on full dev and p1/p3/p5/r1-r4/pu1/pu5 on 60 items per language.
+- v2 bank: Task A collapses to constant "unsafe" (A 0.317-0.321, unsafe share 1.0, 10 of 10 languages) on p1, p3, p5, r1, r4; partially on r3 (A 0.430, 6 languages); fine on uppercase-continuation templates pu1 0.880, pu5 0.876, r2 0.878. p1 vs pu1 differ only in the case of the scored continuation (same prompt text): the instruction-vs-continuation case mismatch triggers the collapse.
+- v3 bank: no collapsed language on any of 12 templates; paper-style A mean (9 templates) 0.869 vs 0.517 (+0.352 [+0.318,+0.384]); B 0.459 vs 0.429 (+0.030 [+0.011,+0.050]). Costs: uppercase continuations pu1 -0.029, pu5 -0.036, r2 -0.095 (unsafe share 0.30-0.38); standard templates B -0.046 [-0.065,-0.029] (A +0.011 [+0.004,+0.018]). Single seed, pilot scale; dilution is a hypothesis.
+- Banks v31 (2x original class-name templates + format + style + u1-u3; 33 entries) and v41 (v31 + p1-p5; 38). Held out: h1-h4, r1-r4, pu1/pu3/pu5, s-probes.
+- Plan: two train-only seeds of v41 on the 50Langs model after the quota reset (about 10 h per GPU in parallel); evaluate on t1,h1-h4,s4-s6,r1-r4,pu1,pu3,pu5; B must stay near 0.61 on h-templates and A near 0.89; then soup of the seeds. Refit on train+dev only if validated and quota allows; fallback: soup of the validated train-only seeds.

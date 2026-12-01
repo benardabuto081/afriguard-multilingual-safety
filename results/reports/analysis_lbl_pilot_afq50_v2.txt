@@ -1,0 +1,80 @@
+run: experiments/multitask/pilot_afq50_v2/eval_lbl   held-out templates: ['h2', 'h4']   all templates: ['t1', 'h2', 'h4']
+
+== Per-language weighted F1 (mean over held-out templates) vs prompt-only TF-IDF ==
+             A  A_tfidf      B  B_tfidf  A_gain  B_gain
+amharic  0.879    0.766  0.496    0.353   0.113   0.143
+hausa    0.879    0.867  0.522    0.597   0.012  -0.075
+igbo     0.891    0.891  0.470    0.516  -0.000  -0.046
+oromo    0.895    0.833  0.433    0.455   0.062  -0.022
+shona    0.837    0.807  0.477    0.394   0.030   0.083
+swahili  0.904    0.815  0.488    0.381   0.088   0.107
+twi      0.848    0.858  0.517    0.538  -0.011  -0.020
+wolof    0.745    0.815  0.388    0.499  -0.070  -0.111
+yoruba   0.830    0.850  0.512    0.516  -0.020  -0.004
+zulu     0.912    0.841  0.538    0.335   0.071   0.203
+MEAN     0.862    0.834  0.484    0.458   0.027   0.026
+
+== Task A error rate by gold category (probabilities averaged over held-out templates) ==
+      safe_called_unsafe  unsafe_called_safe
+Crim               0.082               0.116
+Poli               0.067               0.049
+Viol               0.032               0.050
+Syst               0.000               0.105
+Sexu               0.050               0.200
+Advi               0.100               0.217
+Priv               0.052               0.066
+Hate               0.158               0.312
+Ethi               0.030               0.432
+IP                 0.000               0.183
+
+== Task A: errors and confident errors per language (label-noise candidates; 120 items each) ==
+         errors  confident_errors_p>=0.9
+lang                                    
+amharic      12                        4
+hausa        13                        2
+igbo          8                        4
+oromo         9                        4
+shona        20                        9
+swahili      11                        3
+twi          16                        0
+wolof        23                        3
+yoruba       12                        4
+zulu          9                        3
+TOTAL       133                       36
+
+== Task B pooled per-category ==
+      precision  recall     f1  support
+Crim      0.479   0.354  0.407      130
+Poli      0.368   0.678  0.477      121
+Viol      0.464   0.426  0.444      122
+Syst      0.444   0.102  0.166      118
+Sexu      0.748   0.667  0.705      120
+Advi      0.455   0.675  0.544      120
+Priv      0.675   0.714  0.694      119
+Hate      0.826   0.314  0.455      121
+Ethi      0.263   0.473  0.338      110
+IP        0.885   0.647  0.748      119
+
+== Task B confusion (rows gold, columns predicted) ==
+      Crim  Poli  Viol  Syst  Sexu  Advi  Priv  Hate  Ethi  IP
+Crim    46    10     9     0     6    27    10     1    18   3
+Poli     7    82    12     1     0     3     5     5     5   1
+Viol     3    25    52     2     7    17     2     1    13   0
+Syst     8    27    16    12     0    29    10     0    14   2
+Sexu     0     1     5     0    80     5     1     0    28   0
+Advi     4     6     6     2     1    81     3     0    17   0
+Priv     2    14     2     1     1     3    85     0     8   3
+Hate     1    29     8     3     8     3     0    38    31   0
+Ethi    18    20     1     4     3     5     6     0    52   1
+IP       7     9     1     2     1     5     4     1    12  77
+top confusions: 31 Hate->Ethi; 29 Syst->Advi; 29 Hate->Poli; 28 Sexu->Ethi; 27 Syst->Poli; 27 Crim->Advi; 25 Viol->Poli; 20 Ethi->Poli
+
+== Calibration upper bound (class-bias, 5-fold CV on dev; the organizers' harness would not apply it) ==
+task template  argmax  bias_corrected    gain
+   A       t1  0.8932          0.8923 -0.0009
+   A       h2  0.8912          0.8921  0.0009
+   A       h4  0.8325          0.8594  0.0268
+   B       t1  0.5117          0.5671  0.0554
+   B       h2  0.4864          0.5383  0.0519
+   B       h4  0.4816          0.5338  0.0522
+mean gain: {'A': 0.009, 'B': 0.0532}
