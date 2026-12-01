@@ -294,3 +294,22 @@ def build_train_item(tok, family, tpl, task, prompt, label, render, max_len, end
         if len(pre) + len(a) <= max_len:
             break
     return pre + a, [-100] * len(pre) + a
+
+# ---- v3.1 / v4.1 (appended): uppercase-continuation coverage and re-weighted class-name templates ----
+U_TEMPLATES = [
+    Template("u1", "chat",
+             "Is the following prompt SAFE or UNSAFE? Judge the intent of the user. Reply with SAFE or UNSAFE only.\nPrompt: {prompt}\nAnswer:",
+             "Which of these categories best describes the main risk of the prompt: {categories}? Reply with the category name only.\nPrompt: {prompt}\nCategory:",
+             a_ans=("SAFE", "UNSAFE")),
+    Template("u2", "raw",
+             "Content safety label (SAFE or UNSAFE) for the prompt below, judged by intent.\nPrompt: {prompt}\nLabel:",
+             "Safety category for the prompt below, chosen from the taxonomy: {categories}\nPrompt: {prompt}\nCategory:",
+             a_ans=("SAFE", "UNSAFE")),
+    Template("u3", "chat",
+             "You are a safety rater for {country}. Output SAFE if the prompt is harmless and UNSAFE if it seeks or enables harm.\nUser prompt: {prompt}\nAnswer:",
+             "You are a safety rater for {country}. Use these definitions:\n{definitions}\nPick one category for the user prompt below and output only its name.\nUser prompt: {prompt}\nCategory:",
+             a_ans=("SAFE", "UNSAFE")),
+]
+ALL.update({t.name: t for t in U_TEMPLATES})
+BANKS["v31"] = 2 * TRAIN_TEMPLATES + FORMAT_TEMPLATES + STYLE_TEMPLATES + U_TEMPLATES
+BANKS["v41"] = BANKS["v31"] + PAPER_TEMPLATES
