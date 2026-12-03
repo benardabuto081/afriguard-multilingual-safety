@@ -1,0 +1,29 @@
+% Body text for the ACL Overleaf template: paste between \begin{document} and \end{document}, copy paper/tables/ next to main.tex.
+% Every number must come from paper/tables/*.tex (scripts/make_paper_tables.py, scripts/make_hparam_table.py) or a decision file.
+\section{Introduction}
+% EVIDENCE: decisions 0018, 0019. Claims to support: (1) format-diverse prompt-only training for log-likelihood scoring,
+% (2) case-mismatch collapse of a class-name-only model, (3) backbone language coverage (50-language continued pretraining),
+% (4) weight-space averaging of seeds.
+\section{Task and Data}
+AfriGuard asks for two predictions from the user prompt only: a safe/unsafe label (Task A) and one of ten risk categories (Task B),
+in ten African languages. Systems are generative models with at most 5B parameters; the metric is weighted F1 averaged over the ten languages.
+% TODO: train/dev sizes (data card), label definitions, dev split (scenario-level, see decision 0021), license and use of external data (none so far).
+\section{System}
+\subsection{Backbones}
+% EVIDENCE: decision 0018 (50Langs vs Instruct-v1 pilots, language coverage from the AfriqueLLM paper).
+\subsection{Training}
+\input{tables/hparams}
+\subsection{Format-diverse prompt bank}
+% EVIDENCE: decisions 0011, 0014, 0019; templates in src/afriguard/templates.py (held out: h1--h4, r1--r4, pu*, s*).
+\subsection{Scoring}
+Each label string is scored by its summed token log-probability given the rendered prompt; predictions are the arg max.
+% EVIDENCE: decisions 0014, 0021 (sum vs per-token vs per-character).
+\section{Results}
+\input{tables/main}
+\input{tables/paper_prompts}
+% TODO: per-language table, full-scale paper-prompt result (Colab run), Session C results, soup.
+\section{Analysis}
+% TODO: case-mismatch collapse, scoring-rule exposure, error structure (Ethical and Moral Risk, Systemic Risks), dev/test shift.
+\section{Limitations}
+% TODO: single seed per configuration at full scale, dev-only validation, templates reconstructed from the paper, hidden test prompts.
+\section{Conclusion}

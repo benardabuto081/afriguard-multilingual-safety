@@ -1,0 +1,17 @@
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Base model & McGill-NLP/AfriqueQwen3.5-4B-50Langs-Instruct-v1 \\
+Training bank & v3 \\
+Epochs & 1 \\
+Learning rate & 0.0002 \\
+Batch (per device $\times$ accumulation) & 2 $\times$ 8 \\
+Maximum length & 640 \\
+LoRA rank / alpha / dropout & 16 / 32 / 0.05 \\
+LoRA targets & attention and MLP projections (language model) \\
+Quantisation & 4-bit NF4 base, fp16 compute \\
+Seed & 42 \\
+Training time (min), peak GPU memory (GB) & 28.8, 9.37 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,7 @@
+# 0022 - v41 pilot readout, dev split reinterpreted, test-time pipeline
+
+- Date: 2026-12-03. Colab pilot, 50Langs, bank v41, 150 per language, 1 epoch, seed 42, --max-len 768 (over_max_len 0, max 586 tokens). t1/h2/h4 (full dev): A 0.9015/0.8937/0.8592, B 0.4890/0.4674/0.4729. Held-out r1-r4 (60 per language): A 0.8883/0.8494/0.8867/0.8453, B 0.4946/0.4945/0.5414/0.4834.
+- Means on t1/h2/h4 (A/B): v2 0.872/0.493, v3 0.883/0.447, v41 0.885/0.476. Means on r1-r4: v2 0.487/0.442, v3 0.861/0.470, v41 0.867/0.504. v41 recovers about two-thirds of v3's B loss; A unchanged; r2 +0.066 is the only visible A change.
+- Per-token scoring on v41: r2 0.317, pu3 0.366, pu5 0.639, pu1 0.730 (sum scoring 0.849-0.850); uppercase labels with per-token normalisation still collapse at pilot scale. p1-p5 are in the v41 bank, so p/pu rows are not held-out text.
+- Dev split reinterpreted (scripts/group_leakage_check.py): train queries show an extra mean NN-similarity of about 0.055 (0.053/0.057/0.055 for Hausa/Igbo/Yoruba) and a heavier upper tail (q90 0.30-0.31 vs 0.18-0.20) against group mates' train prompts than dev queries do; dev shows only the family-similarity baseline. Consistent with a scenario-level dev split; the earlier same-language test (decision 0018) had low power. Refit on train+dev adds new scenarios.
+- Test-time pipeline: scripts/predict_split.py (label-free split, template averaging, official zip), tested on Colab against the soup's dev score (expected 0.8998/0.6242 with t1).
