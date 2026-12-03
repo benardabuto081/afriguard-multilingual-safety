@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LaTeX per-language table: weighted F1 per language (mean over h1-h4) for Tiny Aya Earth and the AfriqueQwen soup, computed from saved log-probs."""
+"""LaTeX per-language table: weighted F1 per language (mean over h1-h4) for Tiny Aya Earth and the AfriqueQwen 20L soup, computed from saved log-probs."""
 from pathlib import Path
 
 import numpy as np
@@ -7,7 +7,7 @@ import numpy as np
 from afriguard.data import load_split
 from afriguard.labels import LANGUAGES, labels_for
 
-MODELS = [("Tiny Aya Earth", "experiments/multitask/e2p_full/eval_lbl"), ("AfriqueQwen soup", "experiments/multitask/afq_soup/eval_lbl")]
+MODELS = [("Tiny Aya Earth", "experiments/multitask/e2p_full/eval_lbl"), ("AfriqueQwen 20L soup", "experiments/multitask/afq_soup/eval_lbl")]
 TEMPLATES = ["h1", "h2", "h3", "h4"]
 
 

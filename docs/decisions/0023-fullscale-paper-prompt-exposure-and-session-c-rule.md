@@ -7,3 +7,7 @@
 - Template ensembles (soup): all five h templates A 0.9006 / B 0.6269 vs best single 0.9006 / 0.6246; no gain, not deployable.
 - Session C selection rule (v41 vs v51, 50Langs, train split, 2 epochs, seed 42): S = mean(A_h, B_h, A_r, B_r), h = h1-h4 (full dev), r = r1-r4 (60 per language). Floors: B_h >= 0.595, A_r >= 0.86, no language with >= 95% one-label predictions on any template under sum scoring. Both pass: higher S wins; |dS| < 0.01: v41. Neither passes: redesign before refitting.
 - Next: refit on train+dev with the chosen bank, two seeds in parallel, weight-delta average (soup); needs --splits train dev verified.
+
+## Amendment (2026-12-04, before any Session C result)
+- Floors changed from B_h >= 0.595, A_r >= 0.86 to B_h >= 0.59, A_r >= 0.84 (the v41 pilot scored A_r 0.867; the standard error of a template mean at 60 items per language is about 0.015). Collapse rule and tie rule unchanged. scripts/session_c_select.py applies the rule mechanically; dry run on the v2-bank soup is expected to fail A_r (about 0.81 on r1, r2, r4).
+- Kaggle quota panel: "28:46 / 30 hrs" is hours used; resets Sat 2026-12-05 03:00 EAT. Session C launches after the reset; Session D (refit) follows with the selected bank (--splits train dev, seeds 42 and 43 in parallel).
