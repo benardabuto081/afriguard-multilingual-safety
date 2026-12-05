@@ -36,7 +36,7 @@ from afriguard.utils import set_seed
 TARGETS = r"(?!.*(vision|multi_modal)).*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)"
 
 
-def build_items(df, bank, tasks, seed, compact_p, tok, family, max_len, end_chat, end_raw, rules=None):
+def build_items(df, bank, tasks, seed, compact_p, tok, family, max_len, end_chat, end_raw, rules=None, case_jitter=0.0):
     rng = random.Random(seed)
     items = []
     for r in df.itertuples():
@@ -47,7 +47,10 @@ def build_items(df, bank, tasks, seed, compact_p, tok, family, max_len, end_chat
             render = "compact" if (family == "aya" and u < compact_p) else "native"
             label = r.label_a if task == "A" else r.label_b
             end = end_chat if tpl.style == "chat" else end_raw
-            items.append(build_train_item(tok, family, tpl, task, r.prompt, label, render, max_len, end))
+            case = None
+            if case_jitter > 0 and task == "A" and rng.random() < case_jitter:
+                case = ("lower", "title", "upper")[rng.randrange(3)]
+            items.append(build_train_item(tok, family, tpl, task, r.prompt, label, render, max_len, end, case))
     return items
 
 
@@ -94,6 +97,7 @@ def main():
     ap.add_argument("--grad-accum", type=int, default=4)
     ap.add_argument("--max-len", type=int, default=640)
     ap.add_argument("--compact-p", type=float, default=0.8)
+    ap.add_argument("--case-jitter", type=float, default=0.0, help="probability of re-casing a safe/unsafe answer (lower/title/upper, uniform)")
     ap.add_argument("--upsample-cells", default="", help="e.g. 8:safe=2,9:unsafe=2 (category number 1-10 : Task A label = factor)")
     ap.add_argument("--upsample-langs", default="", help="e.g. oromo=2,twi=2")
     ap.add_argument("--lora-r", type=int, default=16)
@@ -132,7 +136,7 @@ def main():
 
     enc, batches, offset, epoch_batches = [], [], 0, None
     for e in range(a.epochs):
-        items = build_items(df, bank, a.tasks, a.seed + e, a.compact_p, tok, family, a.max_len, end_chat, end_raw, rules)
+        items = build_items(df, bank, a.tasks, a.seed + e, a.compact_p, tok, family, a.max_len, end_chat, end_raw, rules, a.case_jitter)
         lens = [len(x[0]) for x in items]
         batches += [[offset + j for j in b] for b in make_batches(lens, a.bs, rng)]
         enc += items

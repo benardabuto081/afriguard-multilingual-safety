@@ -50,7 +50,8 @@ def table(header, rows, cols):
 base, HELD, PROBE = Path("experiments/multitask"), ["h1", "h2", "h3", "h4"], ["s4", "s5", "s6"]
 MAIN = [("Tiny Aya Earth, class-name bank", "e2p_full/eval_lbl"), ("AfriqueQwen 20L, class-name bank", "afq_v1bank/eval_lbl"),
         ("AfriqueQwen 20L, v2 bank, seed 42", "afq_full_v2/eval_lbl"), ("AfriqueQwen 20L, v2 bank, seed 43", "afq_s43/eval_lbl"),
-        ("Soup of the two v2 seeds", "afq_soup/eval_lbl")]
+        ("Soup of the two v2 seeds", "afq_soup/eval_lbl"),
+        ("AfriqueQwen 50L, bank v41", "afq50_v41_s42/eval_lbl"), ("AfriqueQwen 50L, bank v51", "afq50_v51_s42/eval_lbl")]
 rows = []
 for label, d in MAIN:
     sc = scores(base / d)
